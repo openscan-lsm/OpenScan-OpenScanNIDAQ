@@ -48,10 +48,14 @@ static OScDev_RichError *SetUpDAQ(OScDev_Device *device) {
         GetImplData(device)->scannerConfig.mustRewriteOutput = true;
     }
     if (resolution != GetImplData(device)->configuredResolution) {
+        GetImplData(device)->clockConfig.mustReconfigureTiming = true;
         GetImplData(device)->scannerConfig.mustReconfigureTiming = true;
+        GetImplData(device)->clockConfig.mustRewriteOutput = true;
         GetImplData(device)->scannerConfig.mustRewriteOutput = true;
     }
     if (zoomFactor != GetImplData(device)->configuredZoomFactor) {
+        GetImplData(device)->clockConfig.mustReconfigureTiming = true;
+        GetImplData(device)->scannerConfig.mustReconfigureTiming = true;
         GetImplData(device)->clockConfig.mustRewriteOutput = true;
         GetImplData(device)->scannerConfig.mustRewriteOutput = true;
     }
